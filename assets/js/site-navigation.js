@@ -113,7 +113,7 @@
     document.querySelector('main').setAttribute('aria-busy', 'true');
     document.body.dataset.navigating = 'true';
     try {
-      const response = await fetch(url.href, { signal: controller.signal });
+      const response = await fetch(url.href, { signal: controller.signal, cache: 'no-cache' });
       if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) throw new Error('Not a page');
       const next = new DOMParser().parseFromString(await response.text(), 'text/html');
       const main = next.querySelector('main.main');
