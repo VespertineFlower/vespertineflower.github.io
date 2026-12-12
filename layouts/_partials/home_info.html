@@ -13,7 +13,6 @@
     <a href="{{ .url | relURL }}">{{ partial "note_icon.html" .name }}{{ .title | default .name }} ↗</a>
     {{- end }}
   </footer>
-  {{ partial "music_corner.html" $ }}
 </section>
 <div class="feed-heading"><h2>最近的记录</h2><a href="{{ "archives/" | relURL }}">全部归档 →</a></div>
 {{- end }}

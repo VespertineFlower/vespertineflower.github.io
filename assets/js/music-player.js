@@ -33,6 +33,7 @@ document.querySelectorAll('.music-corner').forEach((corner) => {
   };
   const updatePlayback = () => {
     const playing = !audio.paused && !audio.ended;
+    corner.querySelector('summary small').textContent = playing ? '播放中' : '听一会儿';
     play.setAttribute('aria-label', playing ? '暂停音乐' : '播放音乐');
     play.setAttribute('aria-pressed', String(playing));
     player.querySelector('.icon-play').hidden = playing;

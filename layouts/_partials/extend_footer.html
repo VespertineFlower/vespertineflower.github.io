@@ -1,4 +1,8 @@
-{{- if and .IsHome site.Params.music.enabled site.Params.music.src -}}
+{{- if and site.Params.music.enabled site.Params.music.src -}}
+  <aside id="persistent-music" aria-label="背景音乐">{{ partial "music_corner.html" . }}</aside>
   {{- $player := resources.Get "js/music-player.js" | minify | fingerprint -}}
   <script defer src="{{ $player.RelPermalink }}" integrity="{{ $player.Data.Integrity }}" crossorigin="anonymous"></script>
 {{- end -}}
+<p id="page-status" class="visually-hidden" role="status"></p>
+{{- $navigation := resources.Get "js/site-navigation.js" | minify | fingerprint -}}
+<script id="blog-navigation" defer data-site-root="{{ site.Home.RelPermalink }}" src="{{ $navigation.RelPermalink }}" integrity="{{ $navigation.Data.Integrity }}" crossorigin="anonymous"></script>
