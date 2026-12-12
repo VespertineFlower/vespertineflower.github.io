@@ -1,0 +1,68 @@
+/* The supplied landscape stays visible around a quiet, readable surface. */
+:root {
+  --theme: #e9edf5;
+  --entry: #f6f7fb;
+  --primary: #26354d;
+  --content: #344259;
+  --secondary: #61718a;
+  --accent: #6574a2;
+  --border: #d5dce9;
+  --reading-surface: rgb(249 250 254 / 94%);
+  --wallpaper-shade: rgb(221 230 246 / 57%);
+  --code-bg: #e9edf6;
+}
+:root[data-theme="dark"] {
+  --theme: #101b30;
+  --entry: #152239;
+  --primary: #e2e9f7;
+  --content: #cdd8ed;
+  --secondary: #a0b0cd;
+  --accent: #b6b9ed;
+  --border: #33415c;
+  --reading-surface: rgb(15 26 46 / 94%);
+  --wallpaper-shade: rgb(3 10 25 / 16%);
+  --code-bg: #21304b;
+  --code-block-bg: #111d32;
+}
+body { background: var(--theme); isolation: isolate; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(var(--wallpaper-shade), var(--wallpaper-shade)), var(--wallpaper-image);
+  background-size: cover;
+  background-position: center;
+}
+.list, [data-theme="dark"] .list { background: transparent; }
+.header { padding-top: 18px; }
+.header-nav {
+  background: var(--reading-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0 26px;
+  box-shadow: 0 8px 32px rgb(2 9 24 / 6%);
+}
+.main {
+  background: var(--reading-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 30px 40px 40px;
+  margin-top: 28px;
+  box-shadow: 0 16px 60px rgb(2 9 24 / 10%);
+}
+.home-info { margin-top: 8px; }
+.home-info .entry-header h1 { text-wrap: balance; }
+.footer { color: var(--content); }
+.footer > span { background: var(--reading-surface); box-shadow: 7px 0 var(--reading-surface), -7px 0 var(--reading-surface); line-height: 2; }
+.toc { background: var(--code-bg); }
+@media (max-width: 1100px) {
+  .header { padding-inline: 24px; }
+}
+@media (max-width: 700px) {
+  .header { padding: 12px 12px 0; }
+  .header-nav { padding-inline: 14px; border-radius: 10px; }
+  .main { margin: 16px 12px 0; padding: 24px 20px; max-width: calc(100% - 24px); border-radius: 10px; }
+  .home-info .entry-header h1 { font-size: 26px; }
+}

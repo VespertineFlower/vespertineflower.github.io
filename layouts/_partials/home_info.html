@@ -1,0 +1,19 @@
+{{- with site.Params.homeInfoParams }}
+<section class="first-entry home-info" aria-labelledby="home-title">
+  <p class="home-eyebrow">NOTES ON LEARNING &amp; EXPLORATION</p>
+  <header class="entry-header"><h1 id="home-title">{{ .Title }}</h1></header>
+  <div class="entry-content"><p>{{ .Content }}</p></div>
+  <nav class="topic-links" aria-label="文章栏目">
+    {{- range (site.GetPage "/posts").Sections.ByWeight }}
+    <a href="{{ .RelPermalink }}">{{ partial "note_icon.html" (path.Base .Path) }}{{ .Title }}<span>{{ len .RegularPagesRecursive }}</span></a>
+    {{- end }}
+  </nav>
+  <footer class="home-footer">
+    {{- range site.Params.socialIcons }}
+    <a href="{{ .url | relURL }}">{{ partial "note_icon.html" .name }}{{ .title | default .name }} ↗</a>
+    {{- end }}
+  </footer>
+  {{ partial "music_corner.html" $ }}
+</section>
+<div class="feed-heading"><h2>最近的记录</h2><a href="{{ "archives/" | relURL }}">全部归档 →</a></div>
+{{- end }}

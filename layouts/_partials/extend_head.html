@@ -1,0 +1,14 @@
+{{- with site.Params.appearance.wallpaper -}}
+  {{- with resources.Get . -}}
+    {{- $wallpaper := .Resize "1920x webp q82" -}}
+    {{- $mobile := .Resize "960x webp q78" -}}
+    <style>
+      :root { --wallpaper-image: url('{{ $wallpaper.RelPermalink | safeURL }}'); }
+      @media (max-width: 700px) { :root { --wallpaper-image: url('{{ $mobile.RelPermalink | safeURL }}'); } }
+    </style>
+    {{- $style := resources.Get "css/wallpaper.css" | minify | fingerprint -}}
+    <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}" crossorigin="anonymous">
+  {{- else -}}
+    {{- errorf "找不到壁纸资源 assets/%s" . -}}
+  {{- end -}}
+{{- end -}}

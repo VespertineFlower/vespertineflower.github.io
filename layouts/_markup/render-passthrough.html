@@ -1,0 +1,9 @@
+{{- /* Build-time KaTeX → native MathML. No CDN, client JavaScript or fonts. */ -}}
+{{- $opts := dict "output" "mathml" "displayMode" (eq .Type "block") -}}
+{{- with try (transform.ToMath .Inner $opts) -}}
+  {{- with .Err -}}
+    {{- errorf "公式渲染失败：%s（%s）" . $.Position -}}
+  {{- else -}}
+    {{- .Value -}}
+  {{- end -}}
+{{- end -}}

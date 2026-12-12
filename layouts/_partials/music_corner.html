@@ -1,0 +1,44 @@
+{{- with site.Params.music -}}
+{{- if .enabled -}}
+<details class="music-corner">
+  <summary>
+    {{ partial "note_icon.html" "music" }}
+    <span>{{ .title | default "音乐角落" }}</span>
+    <small>{{ if .src }}听一会儿{{ else }}此刻静谧{{ end }}</small>
+    {{ partial "note_icon.html" "chevron" }}
+  </summary>
+  <div class="music-content">
+    {{- if .src -}}
+      {{- if or (hasPrefix .src "/") (in .src ":") (in .src "..") -}}
+        {{- errorf "音乐路径应为 static/ 下的相对路径，例如 audio/evening.mp3" -}}
+      {{- else if not (fileExists (printf "static/%s" .src)) -}}
+        {{- errorf "找不到音乐文件 static/%s" .src -}}
+      {{- else -}}
+        <audio controls preload="none" aria-label="{{ .title }}">
+          <source src="{{ .src | relURL }}">
+          浏览器不支持音频播放。
+        </audio>
+        <div class="music-player" role="group" aria-label="{{ .title }} 播放器" hidden>
+          <button class="player-play" type="button" aria-label="播放音乐" aria-pressed="false">
+            <span class="icon-play">{{ partial "note_icon.html" "play" }}</span>
+            <span class="icon-pause" hidden>{{ partial "note_icon.html" "pause" }}</span>
+          </button>
+          <div class="player-track">
+            <div class="player-time"><span class="player-current">0:00</span><span class="player-duration">—:—</span></div>
+            <input class="player-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度" aria-valuetext="尚未加载" disabled>
+          </div>
+          <button class="player-mute" type="button" aria-label="静音" aria-pressed="false">
+            <span class="icon-volume">{{ partial "note_icon.html" "volume" }}</span>
+            <span class="icon-muted" hidden>{{ partial "note_icon.html" "muted" }}</span>
+          </button>
+          <input class="player-volume" type="range" min="0" max="100" value="50" step="1" aria-label="音量" aria-valuetext="50%">
+        </div>
+        <p class="player-status" role="status" hidden></p>
+      {{- end -}}
+    {{- else -}}
+      <p>此刻无声，也很好。留一点安静，给正在阅读的你。</p>
+    {{- end -}}
+  </div>
+</details>
+{{- end -}}
+{{- end -}}

@@ -1,0 +1,4 @@
+{{- if and .IsHome site.Params.music.enabled site.Params.music.src -}}
+  {{- $player := resources.Get "js/music-player.js" | minify | fingerprint -}}
+  <script defer src="{{ $player.RelPermalink }}" integrity="{{ $player.Data.Integrity }}" crossorigin="anonymous"></script>
+{{- end -}}
